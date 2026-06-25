@@ -1,0 +1,35 @@
+tree("Root")
+    repeat
+        fallback
+            tree("Captured")
+            tree("HideWhenClose")
+            tree("RunWhenPlayerVisible")
+            tree("Patrol")
+
+
+tree("Captured")
+    sequence
+        IsCaptured
+        StopMovement
+
+
+tree("HideWhenClose")
+    sequence
+        IsPlayerVeryClose
+        FindNearestHidePoint
+        MoveToHidePoint
+        Hide(2.5)
+
+
+tree("RunWhenPlayerVisible")
+    sequence
+        CanSeePlayer
+        SetEscapeDestination
+        MoveToDestination
+
+
+tree("Patrol")
+    sequence
+        SetNextPatrolPoint
+        MoveToDestination
+        Wait(0.3)
